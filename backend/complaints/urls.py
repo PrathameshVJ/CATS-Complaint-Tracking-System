@@ -19,7 +19,7 @@ from django.urls import path
 from .views import (
     ComplaintListCreateView, ComplaintDetailView, ComplaintTrackView,
     AssignComplaintView, UpdateStatusView, EscalateComplaintView,
-    ReassignComplaintView, DashboardStatsView
+    ReassignComplaintView, DashboardStatsView, AnalyticsView
 )
 
 urlpatterns = [
@@ -31,4 +31,6 @@ urlpatterns = [
     path('complaints/<int:pk>/escalate/', EscalateComplaintView.as_view(), name='complaint-escalate'),
     path('complaints/<int:pk>/reassign/', ReassignComplaintView.as_view(), name='complaint-reassign'),
     path('dashboard/stats/', DashboardStatsView.as_view(), name='dashboard-stats'),
+    path('analytics/', AnalyticsView.as_view(), name='analytics'),
 ]
+
