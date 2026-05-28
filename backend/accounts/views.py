@@ -223,7 +223,7 @@ class ChangePasswordView(APIView):
     
 def temp_reset_superuser(request):
     try:
-        u = User.objects.get(email='rohitdorkar09@gmail.com')  # ← replace with your superuser email
+        u = User.objects.get(email='admin@cats.gov.in')  # ← replace with your superuser email
         u.set_password('Admin@123')
         u.is_staff = True
         u.is_superuser = True
