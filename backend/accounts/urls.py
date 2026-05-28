@@ -23,8 +23,8 @@ from rest_framework_simplejwt.views import TokenRefreshView
 from .views import (
     CustomTokenObtainPairView, RegisterView, MeView,
     StaffCreateView, OfficerListView, SeniorOfficerListView,
-    AllStaffListView, StaffUpdateView, StaffDeleteView, ChangePasswordView,
-    temp_reset_superuser
+    AllStaffListView, StaffUpdateView, StaffDeleteView, ChangePasswordView
+    # temp_reset_superuser
     
 )
 
@@ -40,6 +40,6 @@ urlpatterns = [
     path('staff/<int:pk>/update/', StaffUpdateView.as_view(),     name='staff-update'),   # ← new
     path('staff/<int:pk>/delete/', StaffDeleteView.as_view(),     name='staff-delete'),   # ← new
     path('change-password/', ChangePasswordView.as_view(),        name='change-password'),
-    path('temp-reset-admin/', temp_reset_superuser,               name='temp-reset-admin'),  # ← temp, remove after use
+    # path('temp-reset-admin/', temp_reset_superuser,               name='temp-reset-admin'),  # ← temp, remove after use
 
 ]

@@ -86,7 +86,7 @@ from .serializers import (
     RegisterSerializer, UserSerializer, StaffCreateSerializer,
     CustomTokenObtainPairSerializer, OfficerListSerializer
 )
-from django.http import JsonResponse  # ← add this import
+# from django.http import JsonResponse  # ← add this import
 
 
 
@@ -221,13 +221,13 @@ class ChangePasswordView(APIView):
         user.save()
         return Response({'message': 'Password changed successfully'})
     
-def temp_reset_superuser(request):
-    try:
-        u = User.objects.get(email='admin@cats.gov.in')  # ← replace with your superuser email
-        u.set_password('Admin@123')
-        u.is_staff = True
-        u.is_superuser = True
-        u.save()
-        return JsonResponse({'status': 'Superuser password reset done!'})
-    except User.DoesNotExist:
-        return JsonResponse({'error': 'User not found - check the email'})
+# def temp_reset_superuser(request):
+#     try:
+#         u = User.objects.get(email='admin@cats.gov.in')  # ← replace with your superuser email
+#         u.set_password('Admin@123')
+#         u.is_staff = True
+#         u.is_superuser = True
+#         u.save()
+#         return JsonResponse({'status': 'Superuser password reset done!'})
+#     except User.DoesNotExist:
+#         return JsonResponse({'error': 'User not found - check the email'})
