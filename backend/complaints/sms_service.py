@@ -23,12 +23,31 @@ def send_sms(to_phone: str, message: str) -> tuple:
         print(f"\n📱 [SMS MOCK] To: {phone}\nMessage: {message}\n")
         return True, ""
 
+    # --- Previous try block (custom message body - requires upgraded Twilio account) ---
+    # try:
+    #     from twilio.rest import Client
+    #     client = Client(settings.TWILIO_ACCOUNT_SID, settings.TWILIO_AUTH_TOKEN)
+    #
+    #     msg = client.messages.create(
+    #         body=message,
+    #         from_=settings.TWILIO_PHONE_NUMBER,
+    #         to=phone
+    #     )
+    #
+    #     logger.info(f"SMS sent successfully to {phone}, SID: {msg.sid}")
+    #     return True, ""
+
+    # --- New try block (supports Twilio free trial templates via TWILIO_TRIAL_TEMPLATE) ---
     try:
         from twilio.rest import Client
+        from decouple import config
         client = Client(settings.TWILIO_ACCOUNT_SID, settings.TWILIO_AUTH_TOKEN)
 
+        trial_template = config('TWILIO_TRIAL_TEMPLATE', default='').strip()
+        sms_body = trial_template if trial_template else message
+
         msg = client.messages.create(
-            body=message,
+            body=sms_body,
             from_=settings.TWILIO_PHONE_NUMBER,
             to=phone
         )
